@@ -150,7 +150,13 @@ test('A级 one-click completes only active daily regular tasks across games',asy
   await expect(regularMeter.locator('b')).toHaveText('3/6');
   await expect(regularMeter.locator('i')).toHaveText('50%');
   await expect(allMeter.locator('b')).toHaveText('4/8');
-  await page.locator('#gqv6-lane-panel-weekly-optional [data-gqv5-task]').first().click();
+  // Completing a lane can select the next active lane or fold the completed game.
+  const optionalLane=page.locator('[data-gqv6-lane="optional"][data-board="weekly"]');
+  await optionalLane.click();
+  const optionalTask=page.locator('#gqv6-lane-panel-weekly-optional [data-gqv5-task]').first();
+  if(!await optionalTask.isVisible())await page.locator('[data-gqv6-expand-all][data-board="weekly"][data-lane="optional"]').click();
+  await expect(optionalTask).toBeVisible();
+  await optionalTask.click();
   await expect(regularMeter.locator('b')).toHaveText('3/6');
   await expect(allMeter.locator('b')).toHaveText('3/8');
   const weeklyDims=await page.evaluate(()=>({doc:document.documentElement.scrollWidth,view:window.innerWidth}));
