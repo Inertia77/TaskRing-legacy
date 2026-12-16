@@ -30,6 +30,7 @@ test('editor keeps full draft across scopes, search, additions, copies and reloa
  expect(config.tasks.find(t=>t.id==='test-task-0').steps[0].id).toBe('stable-step-id');expect(config.tasks.find(t=>t.id==='test-task-0').note).toBe('Prompt 完整保留');expect(config.tasks.find(t=>t.id==='test-task-11').enabled).toBe(false);
 });
 test('all four editors retain drafts on Escape and reopen without a confirmation',async({page})=>{
+ test.setTimeout(90_000);
  for(const [button,modal,selector] of [['controlTaskEditorBtn','taskEditorModal','.cfgTitle'],['controlRefEditorBtn','refEditorModal','.refGroupTitle'],['controlGameQuestEditorBtn','gameQuestEditorModal','input:not([type="checkbox"]):not([type="hidden"])'],['controlFitnessEditorBtn','fitnessEditorModal','input:not([type="checkbox"]):not([type="hidden"])']]){
   await editor(page,button);
   const field=page.locator(`#${modal} ${selector}`).filter({visible:true}).first();

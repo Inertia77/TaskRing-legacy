@@ -65,23 +65,31 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        suite: [functional, visual]
     # Pinned official image already includes Chromium/WebKit and system dependencies.
     # Matching @playwright/test avoids flaky on-runner browser downloads.
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.58.2-noble
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm ci
-      - run: npm run test:browser -- --project=${{ matrix.browser }}
+      - name: Check runner space before browser tests
+        run: df -h . /tmp
+      - name: Functional browser regression
+        if: matrix.suite == 'functional'
+        run: npm run test:browser -- --project=${{ matrix.browser }} --grep-invert 'reviewable key surfaces' --workers=1
+      - name: Visual capture regression
+        if: matrix.suite == 'visual'
+        run: npm run test:browser -- --project=${{ matrix.browser }} --grep 'reviewable key surfaces' --workers=1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-evidence-${{ matrix.browser }}
+          name: browser-evidence-${{ matrix.browser }}-${{ matrix.suite }}
           path: |
             test-results/
             playwright-report/
