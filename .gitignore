@@ -1,0 +1,31 @@
+tmp_bk/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# logs / env
+*.log
+.env
+.env.*
+
+# local-only config or exports
+taskring-config.local.json
+taskring-state.json
+taskring-tasks-*.json
+taskring-game-quest-*.json
+taskring-fitness-*.json
+taskring-library-*.json
+*.bak
+
+# dependency folders, if this project later grows a build step
+node_modules/
+dist/
+.claude/
+
+# Isolated browser artifacts (CI uploads them separately)
+test-results/
+playwright-report/
+taskring-config-*.json
+taskring-backup-*.json

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN" data-gamequest-sheet-v6 data-build="20261118.visual-language-v4">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>TASK RING｜任务指挥中心</title>
+<meta name="description" content="TASK RING — 个人任务环：每日、周计划、生活改善、游戏、时间账本与资料库。本机软锁进门，Supabase 跨设备同步，保留本地离线缓存。"/>
+<meta name="application-name" content="TaskRing"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="TaskRing"/>
+<link rel="manifest" href="manifest.webmanifest?v=20260725.2"/>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=20260707"/>
+<link rel="shortcut icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=20260707"/>
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon.png"/>
+<meta name="theme-color" content="#f4f1e9"/>
+<meta property="og:title" content="TASK RING｜任务指挥中心"/>
+<meta property="og:description" content="个人任务环：每日 / 周计划 / 生活改善 / 游戏 / 时间账本 / 资料库。软锁进门，Supabase 云端同步。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="assets/icons/favicon.png"/>
+<meta name="twitter:card" content="summary"/>
+
+<link rel="stylesheet" href="assets/css/main.css?v=20261129.3"/>
+<link rel="stylesheet" href="assets/css/task-workbench.css?v=20261120.3"/>
+<link rel="stylesheet" href="assets/css/visual-system-v4.css?v=20261125.1"/>
+<link rel="stylesheet" href="assets/css/mobile-command-center.css?v=20261120.1"/>
+<script src="assets/js/notion-app-links.js?v=20261109.2" defer></script>
+<style>.gqScopeNav{grid-template-columns:repeat(4,minmax(0,1fr))!important}.gqScopeNav .gqScopeBtn{min-width:0}.gqScopeNav .gqScopeHint{grid-column:1/-1}.gqScopeBtn.interest{border-color:#7c8da4}.gqScopeBtn.interest.active{box-shadow:inset 0 0 0 1px #879bb6}.gqScopeNav .gqScopeTitle{overflow-wrap:anywhere} .gqScopeBtn.preview{border-color:#8a6fbe}.gqScopeBtn.preview.active{box-shadow:inset 0 0 0 1px #a88bdc}@media(max-width:480px){.gqScopeNav{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}.gqScopeNav .gqScopeBtn{padding:5px 2px;min-height:44px;gap:2px}.gqScopeNav .gqScopeTitle{font-size:11px;line-height:1.2;white-space:nowrap;display:block;text-align:center}.gqScopeNav .gqScopeTitle small{display:block;font-size:10px;line-height:1.1}.gqScopeNav .gqScopeArrow{display:none}.gqScopeNav .gqScopeMeta{display:none}.gqScopeNav .gqScopeHint{margin:0;font-size:10px;line-height:1.25}}</style>
+</head>
+<body class="nx locked">
+
+<div id="lockScreen" class="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lockCard">
+    <div class="lockBadge"><span>TR</span> 本机访问验证</div>
+    <h1 class="lockTitle" id="lockTitle">TaskRing 已锁定</h1>
+    <p class="lockSub">输入本机解锁码继续。解锁与 Supabase 账号登录相互独立。</p>
+    <div class="lockForm" role="form" aria-label="TASK RING 本机软锁">
+      <label class="srOnly" for="lockCodeInput">本机解锁码</label>
+      <input id="lockCodeInput" class="lockInput" type="password" autocomplete="current-password" placeholder="输入解锁码" aria-describedby="lockError">
+      <button id="lockUnlockBtn" class="lockUnlockBtn" type="button">解锁任务环</button>
+    </div>
+    <label class="lockRemember"><input id="lockRememberDevice" type="checkbox" checked> 记住这台浏览器，下次直接进入</label>
+    <div id="lockError" class="lockError" aria-live="polite"></div>
+    <div class="lockFoot">这是本地浏览器软锁，不是服务器级认证。支持直接打开 HTML、localhost 与 GitHub Pages。</div>
+  </div>
+</div>
+
+<div class="wrap">
+<header class="inertiaHeader">
+  <div class="inertiaHeroBrand">
+    <div class="inertiaHeroMark" aria-hidden="true"><img src="assets/icons/favicon.svg" alt=""></div>
+    <div class="inertiaHeroCopy">
+      <div class="inertiaBrandRow">
+        <span class="inertiaOwnerBadge">MISSION / 作战终端</span>
+        <span class="inertiaVersionBadge">LOCAL FIRST · ONLINE READY</span>
+      </div>
+      <h1 class="inertiaHeroTitle">
+        <span class="inertiaTitleCn">TaskRing</span>
+        <span class="inertiaTitleSlash">/</span>
+        <span class="titleGlow inertiaTitleEn">任务指挥中心</span>
+      </h1>
+      <p class="subtitle inertiaSubtitle">作战情报 · 每日任务 / 周期规划 / 执行记录</p>
+    </div>
+  </div>
+  <div class="toolbar inertiaToolbar globalToolbar" aria-label="全局操作">
+    <button id="controlCenterBtn" class="controlCenterBtn" aria-expanded="false" aria-controls="controlCenterMenu"><span class="trHeaderIcon" data-task-ui-icon="settings-2" aria-hidden="true"></span>总控</button>
+    <button id="githubSetupBtn" class="ghSetupBtn"><span class="headerLabelDesktop">云端同步</span><span class="headerLabelMobile">同步</span></button>
+    <span class="githubInlineState off" id="githubStatus" title="Supabase：未登录" role="status" aria-live="polite"><span class="ghInlineDot" aria-hidden="true"></span><span class="ghInlineText">未设置</span></span>
+    <span class="pill todayPill" id="todayLabel">今天：识别中</span>
+    <button type="button" id="returnTodayBtn" class="returnTodayBtn" hidden>返回今天</button>
+    <span class="pill cyclePill" id="cycleLabel">周期：计算中</span>
+    <button type="button" id="controlLockQuickBtn" class="headerLockBtn" aria-label="立即锁定 TaskRing"><span data-task-ui-icon="lock-keyhole" aria-hidden="true"></span><span>锁定</span></button>
+  </div>
+  <div id="controlCenterMenu" class="controlCenterMenu hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="controlCenterTitle">
+    <header class="controlCenterHead">
+      <div class="controlCenterHeading">
+        <span>CONTROL / COMMAND MAP</span>
+        <strong id="controlCenterTitle">总控制台</strong>
+        <p>一份配置，多区域全屏编辑；保留 JSON、同步与备份。</p>
+      </div>
+      <button type="button" id="controlCenterCloseBtn" class="controlCenterCloseBtn" aria-label="关闭总控制台">×</button>
+    </header>
+
+    <div class="controlCenterBody">
+      <section class="controlCenterSection" aria-labelledby="controlAreaTitle">
+        <div class="controlSectionTitle">
+          <span class="trSectionIcon" data-task-ui-icon="settings-2" aria-hidden="true"></span><strong id="controlAreaTitle">统一任务编辑</strong>
+          <span>CONFIGURATION STUDIO</span>
+        </div>
+        <button type="button" class="controlWorkbenchLaunch" id="controlWorkbenchBtn" data-workbench-open="tasks"><span class="trWorkbenchLaunchIcon" data-task-ui-icon="sliders-horizontal" aria-hidden="true"></span><span><b>编辑任务与配置</b><em>一个入口，编辑每日、周计划、游戏、学习、生活改善和资料库；跨区域连续编辑，统一保存。</em></span><strong>进入编辑 <span data-task-ui-icon="arrow-up-right" aria-hidden="true"></span></strong></button>
+        <!-- Legacy editors stay wired for compatibility, not as competing entry points. -->
+        <div class="controlLegacyActions" hidden aria-hidden="true">
+          <button type="button" id="controlTaskEditorBtn" tabindex="-1">任务专业编辑器</button>
+          <button type="button" id="controlGameQuestEditorBtn" tabindex="-1">游戏专业编辑器</button>
+          <button type="button" id="controlFitnessEditorBtn" tabindex="-1">生活改善专业编辑器</button>
+          <button type="button" id="controlRefEditorBtn" tabindex="-1">资料库专业编辑器</button>
+        </div>
+      </section>
+
+      <section class="controlCenterSection controlUtilitySection" aria-labelledby="controlSyncTitle">
+        <div class="controlSectionTitle">
+          <span class="trSectionIcon" data-task-ui-icon="cloud" aria-hidden="true"></span><strong id="controlSyncTitle">同步与设备</strong>
+          <span>SYNC / DEVICE</span>
+        </div>
+        <div class="controlUtilityGrid">
+          <button type="button" id="controlGithubBtn" class="controlUtilityBtn">
+            <span class="controlUtilityIcon" data-task-ui-icon="settings-2" aria-hidden="true"></span>
+            <span><b>同步设置</b><em>Supabase 账号</em></span>
+          </button>
+          <button type="button" id="controlPullBtn" class="controlUtilityBtn">
+            <span class="controlUtilityIcon" data-task-ui-icon="cloud-download" aria-hidden="true"></span>
+            <span><b>从云端读取</b><em>云端优先 · Token 失效时自动尝试只读</em></span>
+          </button>
+          <button type="button" id="controlPushBtn" class="controlUtilityBtn">
+            <span class="controlUtilityIcon" data-task-ui-icon="cloud-upload" aria-hidden="true"></span>
+            <span><b>同步本机修改</b><em>合并后保存至云端</em></span>
+          </button>
+          <button type="button" id="controlInstallAppBtn" class="controlUtilityBtn pwaInstallBtn" hidden>
+            <span class="controlUtilityIcon" data-task-ui-icon="plus" aria-hidden="true"></span>
+            <span><b id="pwaInstallLabel">安装 TaskRing</b><em id="pwaInstallHint">添加到手机桌面</em></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="controlCenterSection controlExportSection" aria-labelledby="controlExportTitle">
+        <div class="controlSectionTitle">
+          <span class="trSectionIcon" data-task-ui-icon="database" aria-hidden="true"></span><strong id="controlExportTitle">数据备份</strong>
+          <span>JSON EXPORT</span>
+        </div>
+        <button type="button" id="controlExportJsonBtn" class="controlExportBtn" data-command-json>
+          <span class="controlUtilityIcon" data-task-ui-icon="database" aria-hidden="true"></span>
+          <span class="controlExportCopy"><b>统一 JSON</b><em>导入、导出和完整备份</em></span>
+        </button>
+      </section>
+
+      <section class="controlCenterSection controlSafetySection" aria-labelledby="controlSafetyTitle">
+        <div class="controlSectionTitle">
+          <span class="trSectionIcon" data-task-ui-icon="shield-check" aria-hidden="true"></span><strong id="controlSafetyTitle">安全与维护</strong>
+          <span>SECURITY / CLEANUP</span>
+        </div>
+        <div class="controlSafetyGrid">
+          <button type="button" id="controlLockBtn" class="controlSafetyBtn">
+            <span class="trSafetyIcon" data-task-ui-icon="lock-keyhole" aria-hidden="true"></span>
+            <span><b>立即上锁</b><em>下次进入需要密码</em></span>
+          </button>
+          <button type="button" id="controlClearExpiredBtn" class="controlSafetyBtn controlDangerBtn">
+            <span class="trSafetyIcon" data-task-ui-icon="history" aria-hidden="true"></span>
+            <span><b>处理延后任务</b><em>整理跨日未完成项目</em></span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</header>
+<nav class="viewDock" id="viewDock" aria-label="TASK RING 执行模块与工具页面切换">
+  <button type="button" class="viewDockBtn viewDockCore active" data-view-target="overview" aria-current="page" aria-label="任务总览"><i class="dockGlyph" data-task-ui-icon="layout-dashboard" aria-hidden="true"></i><b><span class="dockDesktopLabel">任务总览</span><span class="dockMobileLabel">总览</span></b></button>
+  <button type="button" class="viewDockBtn viewDockCore" data-view-target="fitness" aria-current="false" aria-label="生活改善"><i class="dockGlyph" data-task-ui-icon="sprout" aria-hidden="true"></i><span>LIFE</span><b><span class="dockDesktopLabel">生活改善</span><span class="dockMobileLabel">生活改善</span></b></button>
+  <button type="button" class="viewDockBtn viewDockCore" data-view-target="game" aria-current="false" aria-label="游戏"><i class="dockGlyph" data-task-ui-icon="gamepad-2" aria-hidden="true"></i><span>GAME</span><b><span class="dockDesktopLabel">游戏</span><span class="dockMobileLabel">游戏</span></b></button>
+  <button type="button" class="viewDockBtn viewDockCore" data-view-target="learning" aria-current="false" aria-label="学习中心"><i class="dockGlyph" data-task-ui-icon="book-open" aria-hidden="true"></i><b><span class="dockDesktopLabel">学习中心</span><span class="dockMobileLabel">学习</span></b></button>
+  <button type="button" class="viewDockBtn viewDockCore commandDesktopNav" data-view-target="tasks" aria-current="false" aria-label="每日"><i class="dockGlyph" data-task-ui-icon="clipboard-check" aria-hidden="true"></i><span>DAILY</span><b><span class="dockDesktopLabel">每日</span><span class="dockMobileLabel">每日</span></b></button>
+  <button type="button" class="viewDockBtn viewDockCore commandDesktopNav" data-view-target="weekly" aria-current="false" aria-label="周计划"><i class="dockGlyph" data-task-ui-icon="calendar-days" aria-hidden="true"></i><span>WEEK</span><b><span class="dockDesktopLabel">周计划</span><span class="dockMobileLabel">周计划</span></b></button>
+  <button type="button" class="viewDockBtn viewDockUtility viewDockUtilityStart commandDesktopNav" data-view-target="time" aria-current="false" aria-label="工具：时间账本" title="工具：查看时间记录"><i class="dockGlyph" data-task-ui-icon="timer" aria-hidden="true"></i><span>TRACK</span><b><span class="dockDesktopLabel">时间账本</span><span class="dockMobileLabel">账本</span></b></button>
+  <button type="button" class="viewDockBtn viewDockUtility commandDesktopNav" data-view-target="library" aria-current="false" aria-label="资源：资料库" title="资源：管理参考资料"><i class="dockGlyph" data-task-ui-icon="folder-open" aria-hidden="true"></i><span>REFERENCE</span><b><span class="dockDesktopLabel">资料库</span><span class="dockMobileLabel">资料</span></b></button>
+  <button type="button" class="viewDockBtn commandMobileNav" data-view-target="more" aria-current="false" aria-label="更多"><i class="dockGlyph" data-task-ui-icon="grid-2x2" aria-hidden="true"></i><b><span class="dockMobileLabel">更多</span></b></button>
+</nav>
+<section class="viewPanel commandView active" id="commandCenter" data-view-panel="overview" aria-label="任务总览"></section>
+<section class="viewPanel commandView" id="learningCenter" data-view-panel="learning" aria-label="学习中心"></section>
+<section class="viewPanel commandView" id="commandMore" data-view-panel="more" aria-label="更多页面">
+  <div class="commandHero"><div><h1>更多页面</h1></div></div>
+  <div class="commandMoreGrid">
+    <button type="button" data-view-target="tasks"><span class="trMoreIcon" data-task-ui-icon="clipboard-check" aria-hidden="true"></span><span>每日任务</span></button>
+    <button type="button" data-view-target="weekly"><span class="trMoreIcon" data-task-ui-icon="calendar-days" aria-hidden="true"></span><span>周计划</span></button>
+    <button type="button" data-view-target="time"><span class="trMoreIcon" data-task-ui-icon="timer" aria-hidden="true"></span><span>时间账本</span></button>
+    <button type="button" data-view-target="library"><span class="trMoreIcon" data-task-ui-icon="folder-open" aria-hidden="true"></span><span>资料库</span></button>
+  </div>
+</section>
+<section class="taskRingControlPanel taskAreaHeader viewPanel" data-view-panel="tasks" aria-label="每日模块筛选与进度">
+  <div class="taskRingControlHead taskAreaHeaderCopy">
+    <div>
+      <span class="taskAreaEyebrow">TR / DAILY COMMAND</span>
+      <strong class="taskAreaTitle trTitleWithIcon"><span data-task-ui-icon="clipboard-check" aria-hidden="true"></span>每日</strong>
+      <div class="taskRingModeText taskAreaDescription" id="modeText">只看今日未完成模式</div>
+    </div>
+  </div>
+  <div class="taskRingActionRow">
+    <button id="showUndone" type="button">今日未完成</button>
+    <button id="showToday" type="button">今天</button>
+    <button id="showAll" type="button">全周</button>
+    <button id="resetCurrentWeek" type="button" class="softDangerBtn" title="清空本周全部勾选状态，需要再次确认">重置本周</button>
+  </div>
+  <div class="dailyStatusHost" id="dayTabs"></div>
+  <div class="progress-wrap taskProgressWrap"><div class="progress-meta"><span id="progressText">今日完成度 0/0</span><span>只统计「每日」里的今日任务，不影响周计划 / 游戏</span></div><div class="progress"><div id="bar"></div></div></div>
+</section>
+<section class="orbitPanel viewPanel" id="orbitPanel" data-view-panel="tasks" aria-label="任务环概览"></section>
+<section class="weeklyPlanPanel viewPanel" id="weeklyPlanPanel" data-view-panel="weekly" aria-label="周计划"></section>
+<section class="tableBox mainTaskPanel viewPanel" data-view-panel="tasks"><table id="taskTable"></table></section>
+<section class="mobileBox mainTaskPanelMobile viewPanel" data-view-panel="tasks"><div class="mobileCards" id="mobileCards"></div></section>
+<details class="legendBox viewPanel" id="legendBox" data-view-panel="tasks"><summary>标记说明</summary><div class="legendGrid"><span><b>保</b> 核心保底</span><span><b>重</b> 重要</span><span><b>选</b> 可选</span><span><b>延</b> 可延后补</span><span><b>锁</b> 已过期锁定</span><span><b>补</b> 前次未完成</span><span><b>旧</b> 上周遗留</span><span><b>分 2/6</b> 子任务进度</span></div></details>
+<section class="fitnessPanel viewPanel" id="fitnessPanel" data-view-panel="fitness" aria-label="生活改善计划"></section>
+<section class="gameQuestPanel viewPanel" id="gameQuestPanel" data-view-panel="game" aria-label="游戏任务作战区"></section>
+<div class="viewPanel commandView commandExtra" id="commandExtra-tasks" data-view-panel="tasks" hidden></div>
+<div class="viewPanel commandView commandExtra" id="commandExtra-weekly" data-view-panel="weekly" hidden></div>
+<div class="viewPanel commandView commandExtra" id="commandExtra-game" data-view-panel="game" hidden></div>
+<div class="viewPanel commandView commandExtra" id="commandExtra-fitness" data-view-panel="fitness" hidden></div>
+<section class="timePanel viewPanel" id="timePanel" data-view-panel="time" aria-label="时间配额环"></section>
+<section class="refBox priorityRefBox viewPanel" id="refBox" data-view-panel="library"><header class="refBoxHeader"><span class="refSummaryIcon" data-task-ui-icon="folder-open" aria-hidden="true"></span><span class="refSummaryText"><span class="refSummaryTitle">资料库</span><span class="refSummarySub">固定入口 / 不定期 / 月度 / 年度项目。先收起分组快速定位，再展开查看资料。</span></span><button type="button" class="refExpandAllBtn" id="refExpandAllBtn" aria-expanded="true" title="收起所有资料分组，只显示分组标题">收起项目</button></header><div class="refGrid" id="refGrid"></div></section>
+<section class="dailyReminder auxReminder viewPanel" data-view-panel="library"><div class="dailyReminderTop"><div class="dailyIcon" aria-hidden="true">+</div><div><div class="dailyTitle">辅助确认</div><div class="dailyText">Calendar / To-Do 只做日程确认，不并入主任务环。</div></div></div><div class="quickLinks"><a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer">Google Calendar</a><a href="https://to-do.office.com/tasks/" target="_blank" rel="noopener noreferrer">Microsoft To-Do</a></div></section>
+<div class="commandMotto viewPanel" data-view-panel="library"><span>TR / NOTE</span><p>Avance avec intention — chaque petite victoire construit la suivante.</p></div>
+<div id="timerFloatDock" class="timerFloatDock hidden" aria-live="polite"></div>
+<div class="footer">TASK RING｜本机软锁 / Supabase 云同步 / 可离线使用</div>
+</div>
+
+<div id="ghModal" class="ghModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ghModalTitle">
+  <div class="ghModalCard">
+    <div class="ghModalHead">
+      <div>
+        <div class="ghModalTitle" id="ghModalTitle">Supabase 同步设置</div>
+        <div class="ghModalSub">软锁负责本机解锁；Supabase 账号负责云端任务、执行记录与跨设备同步。</div>
+      </div>
+      <div class="editorHeadActions">
+        <button type="button" class="returnControlBtn" data-return-control><span aria-hidden="true">←</span> 返回总控</button>
+        <button id="ghCloseBtn" class="ghCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div id="workspaceAccountPanel" class="ghSecretPanel">
+      <div class="ghSecretTitle">工作区账号</div>
+      <div id="workspaceAccountStatus" class="ghSecretText">正在读取 Supabase 登录状态。</div>
+    </div>
+    <form id="workspaceLogin" hidden>
+      <label class="ghLabel" for="workspaceEmail">邮箱</label>
+      <input id="workspaceEmail" class="ghInput" name="email" type="email" autocomplete="username" required>
+      <label class="ghLabel" for="workspacePassword">密码</label>
+      <input id="workspacePassword" class="ghInput" name="password" type="password" autocomplete="current-password" required>
+      <div class="ghActions"><button type="submit">登录 Supabase</button></div>
+    </form>
+    <div id="workspaceSyncHint" class="ghHint">正在检查工作区。</div>
+    <div id="workspaceSyncActions" class="ghActions" hidden style="display:none">
+      <button id="ghPullBtn" type="button">从云端读取</button>
+      <button id="ghPushBtn" type="button">同步本机修改</button>
+    </div>
+    <pre id="workspaceLiveStatus" class="ghLog" role="status" aria-live="polite">正在检查工作区。</pre>
+    <details class="ghHint"><summary>历史连接与同步日志（非当前状态）</summary><pre id="ghLog" class="ghLog">暂无历史记录。</pre></details>
+  </div>
+</div>
+
+
+<div id="gameQuestEditorModal" class="gameQuestEditorModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="gameQuestEditorTitle">
+  <div class="gameQuestEditorCard">
+    <div class="taskEditorHead">
+      <div>
+        <div class="taskEditorTitle" id="gameQuestEditorTitle">游戏作战区编辑器</div>
+        <div class="taskEditorSub">这里维护日常与周常任务；限时・周期在游戏作战区直接查看和操作。</div>
+      </div>
+      <div class="editorHeadActions">
+        <button type="button" class="returnControlBtn" data-return-control><span aria-hidden="true">←</span> 返回总控</button>
+        <button id="gameQuestEditorCloseBtn" class="ghCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="taskEditorToolbar gameQuestEditorToolbar">
+      <button id="saveGameQuestBtn">保存游戏任务</button>
+      <button id="resetGameQuestBtn">重载已保存配置</button>
+      <button id="exportGameQuestBtn">导出游戏 JSON</button>
+      <button id="importGameQuestBtn">导入游戏 JSON</button>
+      <button id="gameQuestEditorSectionToggleBtn" class="editorSectionToggleBtn" type="button" aria-expanded="true">全部收起</button>
+    </div>
+    <div class="taskEditorHint">
+      导入/导出只处理游戏分区，不会覆盖其他模块。点“导入游戏 JSON”选择 .json / .txt 文件；这里维护日常与周常，限时・周期请在对应板块补充。游戏的 S / A / B / D / F 与剧情标记以个人 Supabase 策略为准；尚未同步策略时使用已导入配置。
+    </div>
+    <div id="gameQuestEditorDays" class="gameQuestEditorDays"></div>
+    <div id="gameQuestEditorList" class="gameQuestEditorList"></div>
+    <pre id="gameQuestEditorLog" class="ghLog">等待编辑。</pre>
+    <div class="editorBottomBar">
+      <button id="gameQuestEditorBottomCloseBtn" type="button" class="returnControlBottomBtn" data-return-control>← 返回总控</button>
+      <button id="gameQuestEditorBottomSaveBtn" type="button">保存游戏任务</button>
+    </div>
+  </div>
+</div>
+
+<div id="fitnessEditorModal" class="fitnessEditorModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fitnessEditorTitle">
+  <div class="fitnessEditorCard">
+    <div class="taskEditorHead">
+      <div>
+        <div class="taskEditorTitle" id="fitnessEditorTitle">生活改善编辑器</div>
+        <div class="taskEditorSub">按星期维护训练、饮食与其他生活改善分区。内部继续沿用 fitness 配置键，保证旧数据和完成状态兼容。</div>
+      </div>
+      <div class="editorHeadActions">
+        <button type="button" class="returnControlBtn" data-return-control><span aria-hidden="true">←</span> 返回总控</button>
+        <button id="fitnessEditorCloseBtn" class="ghCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="taskEditorToolbar fitnessEditorToolbar">
+      <button id="saveFitnessBtn">保存生活改善</button>
+      <button id="reloadFitnessBtn">重载已保存配置</button>
+      <button id="exportFitnessBtn">导出生活改善 JSON</button>
+      <button id="importFitnessBtn">导入生活改善 JSON</button>
+    </div>
+    <div class="taskEditorHint">导入/导出只处理生活改善分区，不包含也不会覆盖任务、游戏和资料库。训练与饮食原样保留；可以新增睡眠、恢复、护肤等任意改善分区。</div>
+    <div id="fitnessEditorList" class="fitnessEditorList"></div>
+    <pre id="fitnessEditorLog" class="ghLog">等待编辑。</pre>
+    <div class="editorBottomBar">
+      <button id="fitnessEditorBottomCloseBtn" type="button" class="returnControlBottomBtn" data-return-control>← 返回总控</button>
+      <button id="fitnessEditorBottomSaveBtn" type="button">保存生活改善</button>
+    </div>
+  </div>
+</div>
+
+<div id="taskEditorModal" class="taskEditorModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="taskEditorTitle">
+  <div class="taskEditorCard">
+    <div class="taskEditorHead">
+      <div>
+        <div class="taskEditorTitle" id="taskEditorTitle">任务编辑器</div>
+        <div class="taskEditorSub">普通模式不会显示任务 ID；任务配置会写入 Supabase 并跨设备同步。</div>
+      </div>
+      <div class="editorHeadActions">
+        <button type="button" class="returnControlBtn" data-return-control><span aria-hidden="true">←</span> 返回总控</button>
+        <button id="taskEditorCloseBtn" class="ghCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="taskEditorToolbar">
+      <button id="addTaskBtn">新增任务</button>
+      <button id="saveConfigBtn">保存配置（有 Token 时同步）</button>
+      <button id="exportConfigBtn">导出任务 JSON</button>
+      <button id="importConfigBtn">导入任务 JSON</button>
+      <button id="importTaskFileBtn" type="button">从文件导入 JSON</button>
+      <input id="importTaskFileInput" type="file" accept=".json,application/json" hidden>
+      <button id="reloadSavedConfigBtn">重载已保存配置</button>
+      <button id="restoreLocalBackupBtn">恢复本机备份</button>
+      <button id="restoreCloudPreviousBtn">恢复云端上一版</button>
+    </div>
+    <div class="taskEditorHint">
+      导入/导出只处理任务分区，不包含也不会覆盖游戏和资料库。改任务名、星期、链接、分类不会影响旧勾选；不要随意改高级 ID。删除建议改成「停用」，更安全。
+    </div>
+    <p class="editorDraftHint">未保存内容会保留在当前页面，关闭后可继续编辑；刷新前请保存。</p><div id="taskEditorList" class="taskEditorList"></div>
+    <pre id="taskEditorLog" class="ghLog">等待编辑。</pre>
+    <div class="editorBottomBar">
+      <button id="taskEditorBottomCloseBtn" type="button" class="returnControlBottomBtn" data-return-control>← 返回总控</button>
+      <button id="taskEditorBottomSaveBtn" type="button">保存配置</button>
+    </div>
+  </div>
+</div>
+
+<div id="refEditorModal" class="refEditorModal hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="refEditorTitle">
+  <div class="refEditorCard">
+    <div class="taskEditorHead">
+      <div>
+        <div class="taskEditorTitle" id="refEditorTitle">资料库编辑器</div>
+        <div class="taskEditorSub">资料库不进入任务环，只做入口/链接管理；保存后会和任务配置一起写入 Supabase 并跨设备同步。</div>
+      </div>
+      <div class="editorHeadActions">
+        <button type="button" class="returnControlBtn" data-return-control><span aria-hidden="true">←</span> 返回总控</button>
+        <button id="refEditorCloseBtn" class="ghCloseBtn" type="button" aria-label="关闭">×</button>
+      </div>
+    </div>
+    <div class="taskEditorToolbar">
+      <button id="addRefGroupBtn">新增分组</button>
+      <button id="saveRefConfigBtn">保存资料库（有 Token 时同步）</button>
+      <button id="exportRefConfigBtn">导出资料库 JSON</button>
+      <button id="importRefConfigBtn">导入资料库 JSON</button>
+      <button id="reloadRefConfigBtn">重载已保存配置</button>
+      <button id="refEditorSectionToggleBtn" class="editorSectionToggleBtn" type="button" aria-expanded="true">全部收起</button>
+    </div>
+    <div class="taskEditorHint">
+      资料条目改成卡片式编辑：标题和链接分开输入。没有链接就留空。上移/下移支持首尾循环。
+    </div>
+    <p class="editorDraftHint">未保存内容会保留在当前页面，关闭后可继续编辑；刷新前请保存。</p><div id="refEditorList" class="refEditorList"></div>
+    <pre id="refEditorLog" class="ghLog">等待编辑。</pre>
+    <div class="editorBottomBar">
+      <button id="refEditorBottomCloseBtn" type="button" class="returnControlBottomBtn" data-return-control>← 返回总控</button>
+      <button id="refEditorBottomSaveBtn" type="button">保存资料库</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/data/default-data.js?v=20261007.1"></script>
+<dialog id="commandDialog" class="commandDialog" aria-label="TaskRing 任务管理"></dialog>
+<div id="taskWorkbench" class="taskWorkbench" role="dialog" aria-modal="true" aria-labelledby="wbTitle" hidden></div>
+<script src="assets/js/tasks/engine.js?v=20261117.1"></script>
+<script src="assets/js/app.js?v=20261125.4"></script>
+<script src="assets/js/data/integrity-core.js?v=20261117.1"></script>
+<script src="assets/js/data-integrity.js?v=20261125.4"></script>
+<script src="assets/js/views/completion-effects.js?v=20260711.1"></script>
+<script src="assets/js/views/time-ledger-view.js?v=20261104.2"></script>
+<script src="assets/js/views/editor-ux.js?v=20261117.1"></script>
+<script src="assets/js/views/fitness-view.js?v=20261117.1"></script>
+<script src="assets/js/views/product-ui.js?v=20261117.1"></script>
+<script src="assets/js/ai-tasks.js?v=20261117.1"></script>
+<script src="assets/js/game-disclosure.js?v=20260921.1"></script>
+  <script src="assets/js/vendor/supabase-2.117.2.js"></script>
+<script src="assets/js/game-ops-config.js?v=20261007.1"></script>
+<script src="assets/js/game-ops-core.js?v=20261105.1"></script>
+<script src="assets/js/game-play-policy.js?v=20261124.3"></script>
+  <script src="assets/js/game-ops-cloud.js?v=20261125.2"></script>
+<script src="assets/js/game-ops-v6.js?v=20261129.3"></script>
+<script src="assets/js/tasks/config.js?v=20261125.2"></script>
+<script src="assets/js/tasks/sources.js?v=20261124.3"></script>
+<script src="assets/js/tasks/command.js?v=20261125.3"></script>
+<script src="assets/js/tasks/workbench.js?v=20261130.1"></script>
+<script src="assets/js/workspace-cloud.js?v=20261126.2"></script>
+<script src="assets/js/pwa.js?v=20261118.2"></script>
+</body>
+</html>

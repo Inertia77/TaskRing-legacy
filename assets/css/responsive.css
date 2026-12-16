@@ -1,0 +1,326 @@
+@media (max-width: 1024px) {
+  .wrap { padding: 14px; }
+  .inertiaHeader { grid-template-columns: minmax(0,1fr); }
+  .inertiaToolbar { justify-content: flex-start; }
+  .taskRingControlPanel { grid-template-columns: minmax(170px,.7fr) minmax(310px,1.3fr); grid-template-areas: "head actions" "status status" "progress progress"; }
+  .taskRingActionRow { grid-template-columns: repeat(4,minmax(0,1fr)); justify-content: stretch; }
+  .dailyStatusStrip { grid-template-columns: repeat(4,minmax(0,1fr)); justify-content: stretch; }
+  .gameQuestTopBar { grid-template-columns: minmax(0,1fr); }
+  .taskAreaHeader.weeklyCommandHero, .taskAreaHeader.fitnessHero, .taskAreaHeader.gameQuestTopBar { grid-template-columns: minmax(0,1fr); }
+  .gameQuestHeroSide { grid-template-columns: minmax(112px,.8fr) minmax(112px,.9fr) minmax(138px,1.1fr) repeat(2,minmax(112px,.9fr)); }
+  .weeklyMissionGrid, .dailyGroupBody, .gameQuestGrid { grid-template-columns: minmax(0,1fr); }
+  .allocationRibbon { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .timeTaskRow { grid-template-columns: minmax(200px,1fr) minmax(80px,1fr) 100px; }
+  .timeTaskActions { grid-column: 1/-1; }
+  .timeTargetEdit { grid-column: 1/-1; }
+  .cfgSummaryV20 { grid-template-columns: 42px minmax(0,1fr) auto; }
+  .cfgSummaryBadges { grid-column: 2; }
+  .cfgOps { grid-column: 1/-1; justify-content: flex-end; }
+}
+
+@media (max-width: 700px) {
+  html { scroll-padding-bottom: calc(var(--nav-mobile-height) + 20px + env(safe-area-inset-bottom)); }
+  body { width: 100%; max-width: 100%; padding-inline: 0; padding-bottom: calc(var(--nav-mobile-height) + 14px + env(safe-area-inset-bottom)); background-size: 24px 24px; }
+  .wrap { width: 100%; max-width: none; margin-inline: 0; padding: calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 12px max(10px,env(safe-area-inset-left)); }
+  .wrap > *, .viewPanel { max-width: 100%; }
+  .inertiaHeader { gap: 6px; margin-bottom: 7px; padding: 7px; border-radius: var(--radius-md); }
+  .inertiaHeroBrand { gap: 7px; }
+  .inertiaHeroMark { flex-basis: 36px; width: 36px; padding: 5px; border-radius: 9px; }
+  .inertiaBrandRow { display: none; }
+  .inertiaHeroTitle { margin: 0; font-size: 19px; }
+  .inertiaTitleSlash, .inertiaTitleEn { display: none; }
+  .inertiaSubtitle { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 1; font-size: 10.5px; }
+  .inertiaToolbar { display: grid; grid-template-columns: auto auto auto minmax(0,1fr) auto; width: 100%; justify-content: stretch; gap: 4px; padding-bottom: 1px; overflow: visible; }
+  .headerLabelDesktop { display: none; }
+  .headerLabelMobile { display: inline; }
+  .inertiaToolbar > * { width: auto; min-height: 36px; padding: 4px 7px; overflow: visible; text-overflow: clip; white-space: nowrap; font-size: 10.5px; }
+  .inertiaToolbar .githubInlineState { display: none; }
+  .inertiaToolbar .cyclePill { min-width: 0; overflow: hidden; font-size: 9.5px; text-overflow: ellipsis; }
+  .controlCenterMenu, .controlCenterMenu.controlCenterSheet { top: max(8px,env(safe-area-inset-top)); right: 8px; bottom: max(8px,env(safe-area-inset-bottom)); left: 8px; width: auto; max-height: none; border-radius: 14px; }
+  .controlCenterHead { padding: 13px 14px 12px; }
+  .controlCenterHeading > strong { font-size: 20px; }
+  .controlCenterHeading > p { display: none; }
+  .controlCenterBody { gap: 12px; padding: 10px; }
+  .controlAreaGrid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .controlCenterMenu .controlAreaCard { grid-template-columns: 34px minmax(0,1fr); min-height: 108px; padding: 10px; gap: 3px 8px; }
+  .controlAreaIcon { width: 34px; height: 34px; border-radius: 9px; font-size: 17px; }
+  .controlAreaCopy b { font-size: 13px; }
+  .controlAreaCopy em { -webkit-line-clamp: 1; font-size: 10.5px; }
+  .controlAreaAction { padding-top: 5px; font-size: 10px; }
+  .controlUtilityGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .controlCenterMenu .controlUtilityBtn { display: grid; justify-items: center; gap: 5px; min-height: 66px; padding: 7px 5px; text-align: center; }
+  .controlUtilityBtn > span:last-child { justify-items: center; }
+  .controlUtilityBtn em { display: none; }
+  .controlCenterMenu .controlSafetyBtn { min-height: 54px; padding: 7px 9px; }
+  .viewDock { position: fixed; top: auto; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); left: 8px; z-index: 200; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; margin: 0; padding: 6px; border-radius: 14px; }
+  .viewDockBtn { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: 28px 20px; justify-items: center; min-height: 56px; padding: 4px 2px; text-align: center; }
+  .viewDockBtn .dockGlyph { grid-row: auto; width: 28px; height: 28px; }
+  .viewDockUtility { background: var(--color-utility-surface); }
+  .viewDockUtilityStart { margin-left: 5px; }
+  .viewDockUtilityStart::before { top: 4px; bottom: 4px; left: -4px; width: 2px; }
+  .viewDockUtility.active { background: var(--color-utility-soft); }
+  .viewDockUtility.active::after { top: 7px; bottom: 7px; left: -1px; width: 2px; }
+  .viewDockBtn > span, .dockDesktopLabel { display: none; }
+  .viewDockBtn b { width: 100%; font-size: 12px; }
+  .dockMobileLabel { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .viewDockBtn[data-view-target="fitness"] b { font-size: 11px; }
+  .viewIntro.active { display: grid; grid-template-columns: minmax(94px,.42fr) minmax(0,1fr); gap: 8px; margin-bottom: 8px; padding: 9px 10px; }
+  .viewIntro strong { font-size: 16px; }
+  .viewIntro p { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12px; line-height: 1.4; }
+  .taskFirstBanner, .taskFirstBanner.active { display: none; }
+  .taskRingControlPanel { grid-template-columns: minmax(0,1fr); grid-template-areas: "head" "actions" "status" "progress"; gap: 5px; margin-bottom: 7px; }
+  .taskAreaHeader.taskRingControlPanel, .taskAreaHeader.weeklyCommandHero, .taskAreaHeader.fitnessHero, .taskAreaHeader.gameQuestTopBar { min-height: 0; padding: 11px; }
+  .taskAreaHeader .taskAreaHeaderCopy .taskAreaTitle { font-size: 18px; }
+  .taskAreaHeader .taskAreaHeaderCopy .taskAreaDescription { font-size: 11.5px; }
+  .taskRingControlHead { gap: 6px; }
+  .taskRingControlHead > div:first-child { flex-basis: auto; }
+  .taskRingControlHead strong { font-size: 16px; }
+  .taskRingModeText { padding: 4px 7px; }
+  .taskRingActionRow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; margin: 7px 0; }
+  .taskRingActionRow button { min-width: 0; padding: 4px 2px; font-size: 11px; line-height: 1.15; }
+  .progress-wrap { padding: 7px 8px; }
+  .progress-meta span:last-child { display: none; }
+  .orbitPanel { margin-bottom: 8px; }
+  .orbitDrawer > summary { min-height: 52px; padding: 6px 9px; }
+  .orbitDrawerMini { flex-basis: 36px; width: 36px; height: 36px; }
+  .orbitDrawerMini b { width: 28px; height: 28px; font-size: 10px; }
+  .orbitDrawerBody { padding: 0 10px 10px; }
+  .orbitLayout { grid-template-columns: 82px minmax(0,1fr); gap: 7px; }
+  .orbitTop { display: none; }
+  .orbitStats { grid-template-columns: 90px minmax(0,1fr); gap: 8px; }
+  .orbitCore { min-height: 76px; }
+  .orbitPct { font-size: 19px; }
+  .orbitTiny { display: none; }
+  .orbitDays { display: flex; overflow-x: auto; }
+  .orbitDay { flex: 0 0 100px; }
+  .dayTabs { margin-bottom: 6px; }
+  .dailyStatusStrip { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .dailyStatusItem { padding: 7px 6px; }
+  .dailyStatusItem span { font-size: 10px; }
+  .dailyStatusItem b { font-size: 13px; }
+  .dailyGroups { gap: 7px; }
+  .dailyGroup > summary { padding: 9px 10px; }
+  .dailyGroupBody { gap: 6px; padding: 6px; }
+  .dailyCard { padding: 10px; }
+  .dailyMain { grid-template-columns: var(--tap-size) minmax(0,1fr); }
+  .dailyActions { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; margin-top: 7px; padding-left: 0; }
+  .dailyActions button, .dailyActions a { min-width: 0; min-height: 36px; padding-inline: 5px; font-size: 11px; }
+  .dailyActions .timerStartTiny, .dailyActions .timerNowChip { grid-column: span 2; }
+  .subtaskInline { margin-top: 7px; margin-left: 0; }
+  .weekMatrixHeader { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 10px; }
+  .weekMatrixHeader > div:first-child > em { line-height: 1.35; }
+  .weekMatrixSummary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); justify-content: stretch; }
+  .weekMatrixSummary span { min-width: 0; padding: 5px 4px; }
+  .weekMatrixTable { min-width: 680px; }
+  .weekMatrixTable thead th:first-child, .weekMatrixTask { position: static; width: 190px; }
+  .weekMatrixDay, .weekMatrixBlank { width: 70px; height: 60px; padding: 3px; }
+  .weekMatrixCheck { min-height: 52px; }
+  .weeklyCommandHero, .timePanelHeader { grid-template-columns: minmax(0,1fr); padding: 12px; }
+  .weeklyHeroStats, .timeStatCards { justify-content: stretch; }
+  .weeklyHeroStats > div, .timeStatCards > div { flex: 1 1 90px; min-width: 0; }
+  .weeklyOverview > summary { padding: 5px 7px 5px 9px; }
+  .weeklyOverviewTitle { flex-basis: 190px; }
+  .weeklyOverviewTitle b { font-size: 13px; }
+  .weeklyOverviewTitle span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .weeklyCategoryTab { grid-template-columns: minmax(0,1fr); gap: 2px; min-width: 112px; padding: 7px 10px; }
+  .weeklyCategoryTab b, .weeklyCategoryTab em { font-size: 11px; white-space: nowrap; }
+  .weeklyOverviewToggle { gap: 3px; }
+  .weeklyOverviewBody { padding: 6px; }
+  .allocationRibbon { display: flex; min-width: 0; overflow-x: auto; }
+  .allocationChip { flex: 0 0 145px; }
+  .missionHead { grid-template-columns: 40px minmax(0,1fr); }
+  .missionScore { grid-column: 2; display: flex; flex-wrap: wrap; gap: 5px 10px; text-align: left; }
+  .missionActions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .missionActions button, .missionActions a { min-height: 38px; padding-inline: 5px; font-size: 11px; }
+  .gameQuestTopBar { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 11px; }
+  .gameQuestHeroSide { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scroll-padding-inline: 4px; scrollbar-width: none; }
+  .gameQuestHeroSide::-webkit-scrollbar { display: none; }
+  .gameQuestDays, .gameQuestFilterTabs, .gameQuestGameTabs { flex-wrap: nowrap; overflow-x: auto; }
+  .gameQuestTopMeter { order: 1; flex: 0 0 112px; }
+  .gameQuestTodayQuick { order: 2; flex: 0 0 112px; }
+  .gameQuestTopTimer { order: 3; flex: 0 0 142px; }
+  .gameQuestTopManual { order: 4; flex: 0 0 112px; }
+  .gameQuestEditQuick { order: 5; flex: 0 0 112px; }
+  .gameQuestModeBtn span { white-space: nowrap; }
+  .gameQuestDailyPane, .gameQuestWeeklyPane { padding: 7px; }
+  .gameQuestCompleteDayBtn { min-height: 44px; padding: 5px 8px; }
+  .gameQuestDailyCollapseBar { grid-template-columns: minmax(0,1fr); gap: 5px; }
+  .gameQuestDailyToggle { min-height: 44px; padding: 5px 3px; }
+  .gameQuestDailyCollapseBar > .gameQuestCompleteDayBtn { width: 100%; }
+  .gameQuestMetricSet { width: 100%; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .gameQuestOverallSummary .gameQuestMetricSet { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gameQuestMetric { min-width: 0; padding: 6px 4px; }
+  .gameQuestMetric strong { font-size: 17px; }
+  .gameQuestMetric span { font-size: 10px; }
+  .gameQuestCard { padding: 9px; }
+  .gameQuestCardTop { grid-template-columns: var(--tap-size) 38px minmax(0,1fr) auto; }
+  .gameQuestMiniCheckBtn { grid-template-columns: 26px 20px minmax(0,1fr); }
+  .gameQuestMiniCheckBtn .gameQuestTaskBadge { grid-column: 3; justify-self: start; }
+  .activeTimerCard { grid-template-columns: minmax(0,1fr); }
+  .activeTimerClock { text-align: left; }
+  .activeTimerActions { justify-content: flex-start; }
+  .timeBudgetRow { grid-template-columns: 72px minmax(60px,1fr) 58px; gap: 7px; padding-inline: 10px; }
+  .timeTaskRow { grid-template-columns: minmax(0,1fr) auto; padding: 10px; }
+  .timeTaskName { grid-column: 1/-1; }
+  .timeTaskMeter { grid-column: 1; }
+  .timeTaskValue { grid-column: 2; }
+  .timeTargetEdit { grid-column: 1/-1; }
+  .timeTaskSearchWrap { gap: 5px; padding: 8px 10px; }
+  .timeTaskSearchWrap label { font-size: 11px; }
+  .timeTaskSearchRow { grid-template-columns: minmax(0,1fr) 54px; gap: 6px; }
+  .timeTaskSearchRow input { min-height: 40px; padding: 7px 9px; }
+  .timeTaskSearchMeta { min-width: 0; padding: 7px 8px; font-size: 11px; }
+  .timeLogGrid { grid-template-columns: minmax(0,1fr); }
+  .timeRecentLine + .timeRecentLine { border-top: 1px solid var(--color-line); border-left: 0; }
+  .timerFloatDock { right: 8px; bottom: calc(var(--nav-mobile-height) + 16px + env(safe-area-inset-bottom)); left: 8px; grid-template-columns: minmax(0,1fr) auto; width: auto; }
+  .timerFloatActions { grid-column: 1/-1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .timerFloatActions button { min-width: 0; }
+  .refBox { margin-bottom: 8px; }
+  .refBoxHeader { align-items: center; min-height: 54px; padding: 6px 8px; }
+  .refSummaryIcon { width: 38px; height: 38px; }
+  .refExpandAllBtn { display: inline-flex; align-items: center; justify-content: center; min-width: 78px; min-height: 36px; padding: 5px 8px; font-size: 11px; }
+  .refGroupBody { grid-template-columns: minmax(0,1fr); gap: 5px; padding: 0 5px 5px; }
+  .refItem { grid-template-columns: 20px minmax(0,1fr) 36px; gap: 6px; min-height: 54px; padding: 5px 7px; }
+  .refItemNo { font-size: 10.5px; }
+  .refItemCopy strong {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.22;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .refItemCopy > span { overflow: visible; font-size: 10.5px; line-height: 1.25; text-overflow: clip; white-space: normal; word-break: break-word; }
+  .libraryToolbar { grid-template-columns: minmax(0,1fr) auto; }
+  .libraryToolbar label { grid-column: 1/-1; }
+  .ghModal, .taskEditorModal, .refEditorModal, .gameQuestEditorModal, .fitnessEditorModal, .timeDetailModal, .weeklyTargetModal { place-items: stretch; padding: 0; }
+  .ghModalCard, .taskEditorCard, .refEditorCard, .gameQuestEditorCard, .fitnessEditorCard, .timeDetailCard, .weeklyTargetCard { width: 100%; max-height: none; height: 100dvh; border: 0; border-radius: 0; }
+  .timeDetailModal { place-items: end stretch; padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)); }
+  .timeDetailModal .timeDetailCard { width: 100%; height: auto; max-height: calc(100dvh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 1px solid var(--color-line); border-radius: 18px 18px 10px 10px; }
+  .timeDetailHead { padding: 12px; }
+  .timeDetailHead > div > b { font-size: 17px; }
+  .timeDetailBody { gap: 7px; padding: 8px; }
+  .manualTimeDateTime { grid-template-columns: minmax(0,1fr); }
+  .manualTimeField { min-width: 0; padding: 9px 10px; }
+  .manualTimeField input[type="date"], .manualTimeField input[type="time"] { width: 100%; min-width: 0; max-width: 100%; }
+  .manualTimeActions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .manualTimeActions button { min-width: 0; }
+  .timeDetailStats { gap: 4px; }
+  .timeDetailStats > div { padding: 7px; }
+  .timeDetailStats b { font-size: 16px; }
+  .timeDetailLogs li { grid-template-columns: minmax(0,1fr) auto auto; gap: 5px; padding: 5px 6px; }
+  .timeHistoryToolbar { grid-template-columns: minmax(0,1fr) auto; gap: 7px; padding: 8px; }
+  .timeHistorySummary { grid-column: 1/-1; }
+  .timeHistoryWeekPicker { min-width: 0; }
+  .timeHistoryWeekPicker select { width: 100%; }
+  .timeHistoryExportBtn { align-self: end; }
+  .ghModalCard, .weeklyTargetCard { padding: calc(16px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); }
+  .ghModalHead, .taskEditorHead, .timeDetailHead { padding: calc(12px + env(safe-area-inset-top)) 14px 12px; }
+  .ghActions, .taskEditorToolbar { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; padding: 10px 10px 8px; }
+  .taskEditorList, .refEditorList, .gameQuestEditorList, .gameQuestEditorDays { padding-inline: 10px; }
+  .taskEditorHint, .ghSecretPanel, .ghHint { margin-inline: 10px; }
+  .taskEditorCommandDeck { top: calc(69px + env(safe-area-inset-top)); }
+  .editorBottomBar { justify-content: stretch; gap: 8px; padding-inline: 10px; }
+  .editorBottomBar button { flex: 1 1 0; min-width: 0; }
+  .cfgSummaryV20, .refCfgSummary { grid-template-columns: 40px minmax(0,1fr); }
+  .refCfgSummary { grid-template-columns: minmax(0,1fr); }
+  .refCfgSummary .cfgOps { grid-column: 1; }
+  .cfgSummaryBadges { grid-column: 2; }
+  .cfgOps { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .cfgGrid, .refCfgGrid, .cfgAdvancedGrid { grid-template-columns: minmax(0,1fr); }
+  .cfgField.wide { grid-column: auto; }
+  .refItemEdit { grid-template-columns: minmax(0,1fr); gap: 6px; padding: 6px; }
+  .refMiniOps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+  .targetPresetGrid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gqDailyRow, .gqWeeklyRow { grid-template-columns: minmax(0,1fr); gap: 6px; padding: 7px; }
+  .gqTaskFields { grid-template-columns: minmax(0,1fr); gap: 6px; }
+  .gqDayPicker { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px; }
+  .gqDayChip { min-width: 0; }
+  .gqDailyRowOps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+  .gqWeeklyRow .gqDailyRowOps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gameQuestWeeklyEditRow { grid-template-columns: minmax(0,1fr); padding: 8px; gap: 8px; }
+  .gqMetaRow { grid-template-columns: minmax(0,1fr); padding: 8px; gap: 6px; }
+  .gqMetaActions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ghActions button, .taskEditorToolbar button { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 42px; padding: 6px 8px; font-size: 12px; line-height: 1.2; text-wrap: balance; }
+  .taskEditorHead { gap: 10px; }
+  .editorHeadActions { gap: 5px; }
+  .returnControlBtn { min-height: 38px; padding: 6px 8px; font-size: 11px; }
+  .taskEditorToolbar .editorSectionToggleBtn { order: -1; grid-column: 1 / -1; margin-left: 0; min-height: 36px; padding: 5px 8px; font-size: 11px; }
+  .ghModalHead, .taskEditorHead, .timeDetailHead { padding: calc(11px + env(safe-area-inset-top)) 10px 10px; }
+  .ghLog { min-height: 60px; margin: 8px 10px 10px; padding: 8px; font-size: 11px; line-height: 1.45; }
+  .cfgTask, .refCfgGroup, .gameQuestEditorCardItem, .gameQuestEditGroup, .gameQuestMetaDetails { border-radius: 14px; }
+  .cfgBodyV20, .refCfgBody { padding: 8px; }
+  .cfgAdvanced { margin-top: 8px; }
+  .cfgAdvanced > summary { padding: 8px 0; }
+  .cfgDays label, .cfgFlags label, .refCfgFlags label { min-height: 36px; padding: 5px 8px; font-size: 12px; }
+  .cfgDays input, .cfgFlags input, .refCfgFlags input { width: 16px; height: 16px; }
+  .cfgOps button, .refMiniOps button { min-height: 38px; min-width: 0; }
+  .gameQuestEditHead { min-height: 52px; padding: 9px 10px; }
+  .gqDayLegend { gap: 4px; padding: 0 10px 8px; font-size: 11px; }
+  .gqDailyDeck, .gameQuestWeeklyBody, .gqMetaGrid { gap: 6px; padding: 0 6px 6px; }
+  .gqDailyCardHead { min-height: 52px; padding: 7px 8px; gap: 7px; }
+  .gqDailyIcon, .gqIconPreview { width: 34px; height: 34px; border-radius: 8px; }
+  .gqDailyAddBtn, .gameQuestPrimaryBtn { min-height: 38px; padding: 6px 9px; }
+  .gqDailyRows { gap: 6px; padding: 0 6px 6px; }
+  .gqDailyTaskTitle, .gqDailyTaskUrl, .gqWeeklyTaskTitle, .gqWeeklyTaskUrl, .gqMetaRow input, .gqMetaRow select { min-height: 38px; padding: 6px 8px; }
+  .gqDayChip { min-height: 36px; }
+  .gqDayChip span { min-height: 36px; font-size: 12px; }
+  .gqDailyMiniBtn, .gqMetaBtn { min-width: 36px; min-height: 36px; padding: 5px; }
+  .gameQuestMetaDetails > summary { min-height: 52px; padding: 9px 10px; }
+  .gameQuestMetaBody { padding: 0 6px 6px; }
+  .refItemActions .refItemAction { min-width: 32px; min-height: 32px; font-size: 12px; }
+  .notice { display: none; }
+  .commandMotto { padding: 11px 12px; }
+  .commandMotto p { font-size: 13px; }
+  .toastBox { right: 10px; bottom: calc(var(--nav-mobile-height) + 16px + env(safe-area-inset-bottom)); left: 10px; max-width: none; }
+  .toastBox.dockAware { bottom: calc(var(--nav-mobile-height) + 108px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 359px) {
+  .wrap { padding-inline: max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-right)); }
+  .dailyActions { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ghActions, .taskEditorToolbar { grid-template-columns: minmax(0,1fr); }
+  .dailyStatusStrip { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .gameQuestMetricSet { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .gameQuestMetric { display: flex; align-items: baseline; justify-content: space-between; }
+  .gameQuestTopBar { grid-template-columns: minmax(0,1fr); }
+  .gameQuestCardTop { grid-template-columns: var(--tap-size) minmax(0,1fr) auto; }
+  .gameQuestIcon { display: none; }
+  .refGroupBody { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dailyCard:hover, .refItem:hover { transform: none; }
+  .summaryChevron, .refGroupCaret { transition: none; }
+  .dailyCard.running { animation: none; }
+}
+
+/* Shared mobile density: reduce chrome, preserve 44px interaction areas. */
+@media (max-width:700px) {
+  .inertiaHeader .inertiaSubtitle { display:none; }
+  .inertiaHeader { padding:8px; gap:6px; }
+  .inertiaHeader .inertiaHeroTitle { font-size:20px; }
+  .inertiaHeader .inertiaToolbar > button { min-height:44px; }
+  .taskRingControlPanel .taskAreaEyebrow { display:none; }
+  .taskRingControlPanel .taskRingControlHead { padding:0; }
+  .taskRingControlPanel .taskAreaTitle { display:inline; }
+  .taskRingControlPanel .taskRingModeText { display:inline; background:none; }
+  .taskRingControlPanel .taskRingActionRow button { min-height:44px; font-size:13px; }
+  .dailyStatusStrip .dailyStatusItem { padding:6px; }
+  .dailyStatusStrip .dailyStatusItem span { font-size:12px; }
+  .wrap:has(.timerFloatDock:not(.hidden)) { padding-bottom:240px; }
+  body.modalOpen .timerFloatDock { visibility:hidden; }
+  body.modalOpen .toastBox { bottom:max(76px,calc(64px + env(safe-area-inset-bottom))); }
+}
+@media (max-width:360px) {
+  .viewDock .viewDockBtn b { font-size:11px; }
+  .dailyStatusStrip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width:700px) {
+  .inertiaHeader { grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .inertiaHeader .inertiaToolbar { display:flex; width:auto; gap:5px; }
+  .inertiaHeader .inertiaToolbar .githubInlineState { display:inline-flex; min-width:0; max-width:100px; padding:4px 6px; font-size:12px; }
+  .inertiaHeader .inertiaToolbar .todayPill, .inertiaHeader .inertiaToolbar .cyclePill { display:none; }
+}

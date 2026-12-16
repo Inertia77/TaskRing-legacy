@@ -1,0 +1,72 @@
+{
+  "version": 5,
+  "updatedAt": "2026-11-17",
+  "runtimeAssets": [
+    {
+      "file": "assets/icons/favicon.svg",
+      "source": "index.html",
+      "usage": "浏览器 favicon 与 Header 品牌标记"
+    },
+    {
+      "file": "assets/icons/favicon.png",
+      "source": "index.html",
+      "usage": "Apple touch icon 与分享预览图"
+    },
+    {
+      "file": "assets/icons/app-icon-192.png",
+      "source": "manifest.webmanifest + service-worker.js",
+      "usage": "PWA 192px 应用图标"
+    },
+    {
+      "file": "assets/icons/app-icon-512.png",
+      "source": "manifest.webmanifest + service-worker.js",
+      "usage": "PWA 512px 应用图标"
+    },
+    {
+      "file": "assets/icons/app-icon-maskable-512.png",
+      "source": "manifest.webmanifest + service-worker.js",
+      "usage": "PWA maskable 512px 应用图标"
+    },
+    {
+      "file": "assets/js/tasks/engine.js",
+      "source": "index.html + service-worker.js",
+      "usage": "TaskRing NEXT 调度与任务总览"
+    },
+    {
+      "file": "assets/js/tasks/sources.js",
+      "source": "index.html + service-worker.js",
+      "usage": "TaskRing NEXT 调度与任务总览"
+    },
+    {
+      "file": "assets/js/tasks/config.js",
+      "source": "index.html + service-worker.js",
+      "usage": "TaskRing NEXT 调度与任务总览"
+    },
+    {
+      "file": "assets/js/tasks/command.js",
+      "source": "index.html + service-worker.js",
+      "usage": "TaskRing NEXT 调度与任务总览"
+    },
+    {
+      "file": "assets/css/command-center.css",
+      "source": "assets/css/main.css + service-worker.js",
+      "usage": "任务总览、学习和配置样式"
+    }
+  ],
+  "cssUrlAssets": [],
+  "javascriptDynamicAssets": [
+    {
+      "path": "assets/images/cutins/",
+      "files": 16,
+      "source": "assets/js/data/default-data.js + assets/js/views/completion-effects.js",
+      "usage": "任务、父任务、游戏大卡与每日全清的随机角色 Cut-in；使用相对路径并提供文字降级"
+    }
+  ],
+  "unusedRetained": [],
+  "localOnlyData": [
+    {
+      "path": "tmp_bk/",
+      "reason": "被 .gitignore 排除的真实任务、资料和游戏备份；不是部署资源"
+    }
+  ]
+}

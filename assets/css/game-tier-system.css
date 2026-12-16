@@ -1,0 +1,153 @@
+
+/* GameQuest v3 tier system: T1 full clear / T2 attendance / T3 interest. */
+.gameQuestModeTabs.tiered{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gameQuestTierV3 .gameQuestTopBar{grid-template-columns:minmax(280px,.75fr) minmax(620px,1.25fr)}
+.gameQuestTierV3 .gameQuestHeroSide{grid-template-columns:minmax(150px,1fr) repeat(4,minmax(108px,.78fr))}
+.gameQuestInterestPane{min-width:0;padding:9px;border:1px solid color-mix(in srgb,#2f8f67 30%,var(--color-line));border-left:6px solid #2f8f67;border-radius:14px 4px 14px 14px;background:linear-gradient(180deg,color-mix(in srgb,#dff4e9 72%,white),white 80%)}
+.gqTierLane{display:grid;gap:8px;margin-top:12px;padding:10px;border:1px solid var(--color-line);border-radius:12px;background:rgba(255,255,255,.55)}
+.gqTierLane>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gqTierLane>header div{display:grid;gap:2px}
+.gqTierLane>header b{font-size:15px}
+.gqTierLane>header span{color:var(--color-muted);font-size:11px;line-height:1.45}
+.gqTierLane>header em{padding:4px 7px;border:1px solid var(--color-line);border-radius:999px;background:white;color:var(--color-muted);font-size:9px;font-style:normal;font-weight:900;letter-spacing:.08em}
+.gqTierLane.tier1{border-left:5px solid #d85a43}
+.gqTierLane.tier2{border-left:5px solid #3f7fbd}
+.gameQuestCard.tier-1{border-left-color:#d85a43}
+.gameQuestCard.tier-2{border-left-color:#3f7fbd}
+.gameQuestCard.tier-3{border-left-color:#2f8f67}
+.gqTierBadge{display:inline-flex;vertical-align:middle;margin-left:5px;padding:2px 6px;border:1px solid currentColor;border-radius:999px;font-size:9px;font-weight:900;white-space:nowrap}
+.gqTierBadge.t1{color:#a53f2d;background:#fff3ef}
+.gqTierBadge.t2{color:#2d659c;background:#eff7ff}
+.gqTierBadge.t3{color:#26734f;background:#eefaf4}
+.gameQuestTaskBadge.required{color:#9f3829;background:#fff0ec;border-color:#e8a99e}
+.gameQuestTaskBadge.optional{color:#56616d;background:#f5f6f7;border-color:#d8dde2}
+.gameQuestMiniCheckBtn.required{border-left:3px solid #d85a43}
+.gameQuestMiniCheckBtn.optional{border-left:3px solid color-mix(in srgb,var(--color-line-strong) 48%,transparent)}
+.gameQuestCheck.passive{pointer-events:none;background:var(--color-panel-soft)}
+.gameQuestCheck.passive span{display:grid;place-items:center;border:0;background:transparent;color:#2f8f67;font-size:16px}
+.gameQuestCount{font-variant-numeric:tabular-nums}
+.gameQuestInterestPane .gameQuestProgressRail span{background:#2f8f67}
+.gqObligationToggle{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 8px;border:1px solid var(--color-line);border-radius:8px;background:var(--color-panel-soft);font-size:11px;font-weight:800}
+.gqObligationToggle input{width:16px;height:16px}
+.gqMetaField.tier{min-width:150px}
+.gameQuestInterestGroup{margin-top:12px;border-left:4px solid #2f8f67}
+.gameQuestInterestBody{display:grid;gap:10px;padding:10px}
+.gqInterestRows{display:grid;gap:8px;padding:8px}
+.gqInterestEditRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px;border:1px solid var(--color-line);border-radius:9px;background:white}
+.gqInterestEditRow .gqTaskFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.gqInterestEditRow .gqTaskNoteField{grid-column:1/-1}
+@media(max-width:800px){
+  .gameQuestModeTabs.tiered{grid-template-columns:1fr}
+  .gameQuestTierV3 .gameQuestTopBar{grid-template-columns:1fr}
+  .gameQuestTierV3 .gameQuestHeroSide{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .gqTierLane .gameQuestGrid,.gameQuestInterestPane .gameQuestGrid{grid-template-columns:1fr}
+  .gqInterestEditRow .gqTaskFields{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .gameQuestTierV3 .gameQuestHeroSide{grid-template-columns:1fr}
+  .gameQuestModeTabs.tiered{display:flex;overflow-x:auto}
+  .gameQuestModeTabs.tiered .gameQuestModeBtn{min-width:132px}
+  .gqTierLane{padding:7px}
+  .gqTierLane>header{display:grid}
+  .gqInterestEditRow{grid-template-columns:1fr}
+}
+
+/* T3 interest cadence lanes: make former daily vs weekly/cycle tasks instantly scannable. */
+.gqInterestCard .gameQuestProgressRail{margin-bottom:12px}
+.gqInterestCadenceStack{display:grid;gap:11px}
+.gqInterestCadenceGroup{
+  --interest-cadence-accent:#6a756f;
+  --interest-cadence-bg:#f7f8f7;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--interest-cadence-accent) 28%,var(--color-line));
+  border-left:5px solid var(--interest-cadence-accent);
+  border-radius:10px;
+  background:var(--interest-cadence-bg);
+}
+.gqInterestCadenceGroup.daily{
+  --interest-cadence-accent:#278b68;
+  --interest-cadence-bg:#f0faf5;
+}
+.gqInterestCadenceGroup.weekly{
+  --interest-cadence-accent:#7052a6;
+  --interest-cadence-bg:#f7f3fc;
+  border-top-style:dashed;
+  border-bottom-style:dashed;
+}
+.gqInterestCadenceGroup.interest{
+  --interest-cadence-accent:#9a7430;
+  --interest-cadence-bg:#fbf8ef;
+}
+.gqInterestCadenceHead{
+  display:grid;
+  grid-template-columns:30px minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+  min-height:48px;
+  padding:7px 9px;
+  border-bottom:1px solid color-mix(in srgb,var(--interest-cadence-accent) 20%,var(--color-line));
+  background:color-mix(in srgb,var(--interest-cadence-bg) 78%,white);
+}
+.gqInterestCadenceGroup.weekly .gqInterestCadenceHead{
+  background:
+    repeating-linear-gradient(135deg,transparent 0 10px,color-mix(in srgb,var(--interest-cadence-accent) 5%,transparent) 10px 11px),
+    color-mix(in srgb,var(--interest-cadence-bg) 78%,white);
+}
+.gqInterestCadenceGlyph{
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border:1px solid color-mix(in srgb,var(--interest-cadence-accent) 52%,transparent);
+  border-radius:8px;
+  background:color-mix(in srgb,var(--interest-cadence-accent) 12%,white);
+  color:var(--interest-cadence-accent);
+  font-size:11px;
+  font-weight:950;
+  letter-spacing:.04em;
+}
+.gqInterestCadenceHead>div{display:grid;gap:1px;min-width:0}
+.gqInterestCadenceHead b{color:color-mix(in srgb,var(--interest-cadence-accent) 84%,var(--color-ink));font-size:13px;line-height:1.2}
+.gqInterestCadenceHead em{overflow:hidden;color:var(--color-muted);font-size:10px;font-style:normal;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
+.gqInterestCadenceHead>strong{
+  min-width:44px;
+  padding:4px 7px;
+  border:1px solid color-mix(in srgb,var(--interest-cadence-accent) 28%,var(--color-line));
+  border-radius:999px;
+  background:white;
+  color:var(--interest-cadence-accent);
+  font-size:11px;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.gqInterestCadenceGroup>.gameQuestTaskList{gap:5px;padding:7px}
+.gqInterestCadenceGroup .gameQuestMiniCheckBtn.interest{
+  border-color:color-mix(in srgb,var(--interest-cadence-accent) 24%,var(--color-line));
+  border-left:3px solid var(--interest-cadence-accent);
+  background:color-mix(in srgb,var(--interest-cadence-bg) 58%,white);
+}
+.gqInterestCadenceGroup.weekly .gameQuestMiniCheckBtn.interest{
+  border-left-width:5px;
+}
+.gqInterestCadenceGroup .gameQuestMiniCheckBtn.interest.done{
+  background:color-mix(in srgb,var(--color-success) 7%,white);
+}
+.gameQuestTaskBadge.interest{
+  min-width:25px;
+  justify-content:center;
+  border-color:color-mix(in srgb,var(--interest-cadence-accent,#6a756f) 34%,var(--color-line));
+  color:var(--interest-cadence-accent,#6a756f);
+  background:white;
+  font-weight:950;
+}
+.gqInterestCadenceGroup.daily .gameQuestTaskBadge.interest{color:#23775a;border-color:#9fd5c0;background:#f3fcf8}
+.gqInterestCadenceGroup.weekly .gameQuestTaskBadge.interest{color:#62468f;border-color:#c9b9df;background:#fbf8ff}
+.gqInterestCadenceGroup.interest .gameQuestTaskBadge.interest{color:#7e602a;border-color:#ddca9f;background:#fffaf0}
+
+@media(max-width:700px){
+  .gqInterestCadenceStack{gap:8px}
+  .gqInterestCadenceHead{grid-template-columns:28px minmax(0,1fr) auto;min-height:44px;padding:6px 7px}
+  .gqInterestCadenceGlyph{width:28px;height:28px}
+  .gqInterestCadenceHead em{white-space:normal}
+  .gqInterestCadenceGroup>.gameQuestTaskList{padding:6px}
+}
