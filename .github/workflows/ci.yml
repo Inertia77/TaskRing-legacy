@@ -87,10 +87,10 @@ jobs:
         if: matrix.suite == 'visual'
         run: npm run test:browser -- --project=${{ matrix.browser }} --grep 'reviewable key surfaces' --workers=1
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: failure() && github.event.repository.private == true
         with:
           name: browser-evidence-${{ matrix.browser }}-${{ matrix.suite }}
           path: |
             test-results/
             playwright-report/
-          retention-days: 14
+          retention-days: 1
